@@ -160,7 +160,7 @@ void wk_tmr3_init(void)
 
   /* configure the CH1 pin */
   gpio_init_struct.gpio_pins = GPIO_PINS_6;
-  gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
+  gpio_init_struct.gpio_mode = GPIO_MODE_INPUT;
   gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
   gpio_init_struct.gpio_pull = GPIO_PULL_UP;
   gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
@@ -168,7 +168,7 @@ void wk_tmr3_init(void)
 
   /* configure the CH2 pin */
   gpio_init_struct.gpio_pins = GPIO_PINS_7;
-  gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
+  gpio_init_struct.gpio_mode = GPIO_MODE_INPUT;
   gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
   gpio_init_struct.gpio_pull = GPIO_PULL_UP;
   gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
@@ -188,13 +188,13 @@ void wk_tmr3_init(void)
   tmr_input_struct.input_channel_select = TMR_SELECT_CHANNEL_1;
   tmr_input_struct.input_mapped_select = TMR_CC_CHANNEL_MAPPED_DIRECT;
   tmr_input_struct.input_polarity_select = TMR_INPUT_BOTH_EDGE;
-  tmr_input_struct.input_filter_value = 0;
+  tmr_input_struct.input_filter_value = 10;
   tmr_input_channel_init(TMR3, &tmr_input_struct, TMR_CHANNEL_INPUT_DIV_1);
 
   tmr_input_struct.input_channel_select = TMR_SELECT_CHANNEL_2;
   tmr_input_struct.input_mapped_select = TMR_CC_CHANNEL_MAPPED_DIRECT;
   tmr_input_struct.input_polarity_select = TMR_INPUT_BOTH_EDGE;
-  tmr_input_struct.input_filter_value = 0;
+  tmr_input_struct.input_filter_value = 10;
   tmr_input_channel_init(TMR3, &tmr_input_struct, TMR_CHANNEL_INPUT_DIV_1);
 
   tmr_encoder_mode_config(TMR3, TMR_ENCODER_MODE_C, TMR_INPUT_BOTH_EDGE, TMR_INPUT_BOTH_EDGE);

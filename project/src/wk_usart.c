@@ -109,8 +109,4 @@ void uart_send_uint16(uint16_t val)
     usart_data_transmit(USART1,'\n');
 }
 
-/* ============ 触发 DMA 发送 ============ */
-
-
-/* ============ DMA 完成中断 ============ */
 

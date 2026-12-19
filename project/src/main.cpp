@@ -141,8 +141,7 @@ int main(void)
     if (++dbg_tick>=1000)
     {
       dbg_tick=0;
-      uart_send_uint16((uint16_t)TMR3->cval);
-      
+      uart_send_uint16(g_enc.elecAngle()*1000.0f);
     }
     
     
