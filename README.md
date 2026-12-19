@@ -15,18 +15,61 @@
 |:---|:---|:---|
 | svpwm | SVPWM 空间矢量调制 | - |
 | svpwm_at32 | SVPWM 的 AT32 TMR 适配层 | TMR |
-| encoder | 编码器角度/速度采集 | TMR |
+| encoder | 编码器角度/速度采集 | TMR+GPIO |
 | pid | PID 控制器（位置式/增量式） | - |
 | wk_can | CAN 通信 | CAN |
 | wk_usart | 串口调试输出 | USART |
+
+## 编码器与电机参数
+
+| 项目 | 值 |
+|:---|:---|
+| 编码器 | MT5701 磁编码器模块，ABZ 模式 |
+| ABZ 输出 | 1024 PPR，4 倍频后 4096 counts/机械圈 |
+| 电机极对数 | 7 |
+| 电角度一圈 | 4096 / 7 ≈ 585.1 counts |
 
 ## 当前状态
 
 - [x] SVPWM 开环驱动跑通
 - [x] PID 控制器封装（位置式 + 增量式）
-- [ ] 编码器接口配置调试中
-- [ ] 电流环闭环
-- [ ] 速度环闭环
+- [x] 编码器接口配置调试完成
+- [ ] VF开环调试
+
+## 已知限制
+
+当前驱动板未引出相电流采样（无采样电阻 / 运放电路），
+无法实现电流闭环，本项目实现到 VF 开环层级：
+
+- 电流环：缺失（无相电流采样通路）
+- 速度环：可用编码器反馈实现，待调试
+- 位置环：依赖速度环，待实现
+
+后续可通过外接 INA240 或驱动器模拟量反馈补齐电流采样。
+
+## 待办
+
+- [ ] `Encoder::update()` 中 `int16_t diff` 截断依赖 16 位自然回绕，
+      但 TMR3 period=4095，回绕点不匹配，需改为显式处理
+
+## 踩坑记录
+
+### 1. TMR3 编码器模式 GPIO 必须配成 INPUT
+
+**现象**：编码器计数始终为 0，`tmr_counter_value_get()` 恒返回 0。
+
+**原因**：PA6/PA7 按普通复用功能的习惯配成了 `GPIO_MODE_MUX`，
+但 AT32 的 TMR 编码器输入属于**双向复用**，GPIO 必须配置为
+`GPIO_MODE_INPUT` ，否则输入通路被切断。
+是否上拉取决于编码器的种类，但是带上拉不会影响无需上拉的编码器，建议都配置为上拉。
+
+```c
+/* 错误 */
+gpio_init(GPIOA, GPIO_MODE_MUX, GPIO_OSPEED_HIGH, GPIO_PIN_6 | GPIO_PIN_7);
+
+/* 正确 */
+gpio_init(GPIOA, GPIO_MODE_INPUT, GPIO_OSPEED_HIGH, GPIO_PIN_6 | GPIO_PIN_7);
+gpio_pull_up_enable(GPIOA, GPIO_PIN_6 | GPIO_PIN_7);
 
 ## 编译
 
