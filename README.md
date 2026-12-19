@@ -72,6 +72,7 @@ gpio_init(GPIOA, GPIO_MODE_INPUT, GPIO_OSPEED_HIGH, GPIO_PIN_6 | GPIO_PIN_7);
 gpio_pull_up_enable(GPIOA, GPIO_PIN_6 | GPIO_PIN_7);
 
 
+
 ## 编译
 
 ```bash
