@@ -7,10 +7,10 @@ class Motor_control
 private:
     static constexpr float CTRL_TS=0.0001f;
     static constexpr float SPEED_TS=0.05f;
-    static constexpr uint16_t SPEED_DECIM=500;
+    static constexpr uint16_t SPEED_DECIM=50;
     static constexpr float POLE_PAIRS=7.0f;
     static constexpr float KF=0.0f;
-    static constexpr float AMP_OFFSET=2.5f;
+    static constexpr float AMP_OFFSET=3.0f;
     static constexpr float AMP_MAX=3.5f;
     Encoder encoder_;
     At32Svpwm svpwm_;
