@@ -36,7 +36,8 @@ add_executable(${PROJECT_NAME}
     project/src/svpwm.cpp
     project/src/svpwm_at32.cpp
     project/src/pwm_gpio.cpp
-    project/src/encoder.cpp)
+    project/src/encoder.cpp
+    project/src/motor_control.cpp)
 
 # Add at32_workbench generated sources
 add_subdirectory(cmake/at32_workbench)

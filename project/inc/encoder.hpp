@@ -16,9 +16,9 @@ private:
     float lpfState_;
     int32_t zeroOffset_;
     static constexpr float KTwoPi=6.28318530718f;
-    static constexpr float KLoopDt=0.001f;
+    static constexpr float KLoopDt=0.0001f;
 public:
-    explicit Encoder(uint32_t ppr=4096,uint8_t polePairs=7,float ldfCoeff=0.2f);
+    explicit Encoder(uint32_t ppr=4096,uint8_t polePairs=7,float ldfCoeff=0.05f);
     void init();
     void update();
     int32_t rawCount()const;

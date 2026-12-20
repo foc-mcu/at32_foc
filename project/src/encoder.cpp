@@ -16,9 +16,11 @@ int32_t Encoder::rawCount()const{
 }
 void Encoder::update(){
     int32_t now=rawCount();
-    int16_t diff=(int16_t)(now-last_);
+    int32_t diff=now-last_;
+    if(diff>32767)diff-=65536;
+    if(diff<-32767)diff+=65536;
     last_=now;
-    delta_=(int32_t)diff;
+    delta_=diff;
     total_+=delta_;
     float rpm=(float)delta_*60.0f/((float)ppr_*KLoopDt);
     lpfState_=(1.0-lpfCoeff_)*lpfState_+lpfCoeff_*rpm;

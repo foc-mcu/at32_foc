@@ -25,8 +25,10 @@ extern "C"{
 #include "pwm_gpio.hpp"
 #include "svpwm_at32.hpp"
 #include "encoder.hpp"
-At32Svpwm pwm;
-Encoder g_enc;
+#include "motor_control.hpp"
+Motor_control motor;
+//At32Svpwm pwm;
+//Encoder g_enc;
 /* private includes ----------------------------------------------------------*/
 /* add user code begin private includes */
 
@@ -111,38 +113,31 @@ int main(void)
 
   /* init tmr2 function. */
   wk_tmr3_init();
-  g_enc.init();
   /* init can1 function. */
   wk_can1_init();
 
   /* add user code begin 2 */
   pwm_enable_gpio_init();
-  pwm.enable();
+ 
   wk_delay_ms(100);
   pwm_enable_on();
+  motor.init();
+   motor.enablePwm();
+  motor.setTargetRPM(171.4f);
   /* add user code end 2 */
-  float theta=0.0f;
   while(1)
   {
     if (tmr_flag_get(TMR1,TMR_OVF_FLAG)!=RESET)
     {
       tmr_flag_clear(TMR1, TMR_OVF_FLAG);
-      g_enc.update();
-      if (freq_e<FREQ_TARGET)
+      motor.update();
+      if (++dbg_tick>=1000)
       {
-        freq_e+=FREQ_RAMP/10000.0f;
+        dbg_tick=0;
+        uart_send_uint16((uint16_t)(motor.getActualRPM()*10.0f));
       }
-      theta+=2.0f*M_PI*freq_e/10000.0f;
-      if (theta > 2.0f * M_PI) theta -= 2.0f * M_PI;
-      float u_alpha = V_MAX * cosf(theta);
-      float u_beta  = V_MAX * sinf(theta);
-      pwm.update(u_alpha, u_beta);
     }
-    if (++dbg_tick>=1000)
-    {
-      dbg_tick=0;
-      uart_send_uint16(g_enc.elecAngle()*1000.0f);
-    }
+    
     
     
     /* add user code begin 3 */

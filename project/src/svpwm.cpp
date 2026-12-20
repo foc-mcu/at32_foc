@@ -28,7 +28,7 @@ bool Svpwm::update(float u_alpha, float u_beta)
 {
     if (!enabled) return false;
 
-    // ---- 1. 逆 Park：alpha/beta -> 三相参考电压 ----
+    // ---- 1. Park：alpha/beta -> 三相参考电压 ----
     float ua = u_alpha;
     float ub = -0.5f * u_alpha + (sqrtf(3.0f) * 0.5f) * u_beta;
     float uc = -0.5f * u_alpha - (sqrtf(3.0f) * 0.5f) * u_beta;
