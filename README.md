@@ -1,7 +1,5 @@
-# AT32F403A-FOC
-
-基于 AT32F403ARGT7 的电机 FOC 控制项目，使用 CMake + arm-none-eabi-gcc 构建。
-
+基于 AT32F403ARGT7 的电机控制项目，当前实现 VF 开环 + SVPWM，
+架构已为 FOC 闭环预留（缺相电流采样硬件）。
 ## 硬件环境
 
 - MCU: AT32F403ARGT7
