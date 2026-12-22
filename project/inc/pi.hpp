@@ -27,7 +27,7 @@ public:
         float out;
         if (Incremental)
         {
-            float delta=kp_*(err-prev_err2_)+ki_*err*dt+kd_*(err-2.0f*prev_err_+prev_err2_)/dt;
+            float delta=kp_*(err-prev_err_)+ki_*err*dt+kd_*(err-2.0f*prev_err_+prev_err2_)/dt;
             out=prev_out_+delta;
             prev_err2_=prev_err_;
             prev_err_=err;

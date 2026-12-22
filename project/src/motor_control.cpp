@@ -34,7 +34,7 @@ void Motor_control::update(){
     amp_=(freq_hz_<0.0f)?-amp_cmd:amp_cmd;
     theta_+=2.0f*M_PI*freq_hz_*CTRL_TS;
     if(theta_>=2.0f*M_PI)theta_-=2.0f*M_PI;
-    if(theta_<-2.0f*M_PI)theta_+=2.0f*M_PI;
+    if(theta_<0)theta_+=2.0f*M_PI;
     float u_alpha=amp_*cosf(theta_);
     float u_beta=amp_*sinf(theta_);
     svpwm_.update(u_alpha,u_beta);
