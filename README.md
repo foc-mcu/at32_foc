@@ -87,3 +87,36 @@ gpio_pull_up_enable(GPIOA, GPIO_PIN_6 | GPIO_PIN_7);
 cmake --preset <preset-name>
 cmake --build build
 ```
+## 许可与第三方代码
+
+### 本项目原创代码
+
+以下由本人编写的 C++ 模块采用 MIT 协议，详见 [LICENSE](LICENSE)：
+
+- `project/src/main.cpp`
+- `project/src/motor_control.cpp`
+- `project/src/svpwm.cpp`、`project/src/svpwm_at32.cpp`
+- `project/src/pwm_gpio.cpp`
+- `project/src/encoder.cpp`
+
+### 第三方代码
+
+本仓库其余内容均为第三方代码，版权归各自原作者所有，
+遵循其原始许可协议分发，本项目不对其主张任何权利。
+
+**Artery Technology AT32F403A_407 固件库与工程模板（BSD-3-Clause）**
+
+- `libraries/cmsis/`、`libraries/drivers/`：外设驱动库
+- `project/src/at32f403a_407_int.c`、`at32f403a_407_wk_config.c`：工程模板
+- `project/src/wk_*.c`：AT32 WorkBench 外设封装层
+- `project/inc/`：官方头文件
+- `startup_at32f403a_407.s`：启动文件
+- `AT32F403AxG_FLASH.ld`：链接脚本
+
+Copyright (c) 2025, Artery Technology, All rights reserved.
+SPDX-License-Identifier: BSD-3-Clause
+来源：https://www.arterytek.com/
+
+**工具链生成文件**
+
+- `project/src/syscalls.c`、`sysmem.c`：由 ARM GCC 工具链生成的系统调用桩函数
